@@ -4,7 +4,7 @@ const EV=[
 {id:"agua",f:"t",c:"agua",t:"Madrugada na água",x:"3h da manhã. O pelotão inteiro está dentro de um açude gelado, água até o peito. Os dentes batem sozinhos. Ao seu lado, o recruta Lima está roxo e tremendo, olhando para o chão.",o:[
 ["Aguentar calado","Passou. O corpo lembra do frio por dias, mas você aprendeu onde fica o seu limite.",{sa:-8,ds:6,fa:15,mo:3}],
 ["Pedir para sair","O instrutor anota seu nome. Ninguém diz nada, mas você sente os olhares.",{mo:-10,ds:-8,es:8,pe:-5}],
-["Segurar o Lima e avisar o instrutor","Vocês dois pagam caro, mas o Lima não esquece. O instrutor mandou os dois sair.",{sa:-10,pe:12,mo:4,fa:10}]]},
+["Segurar o Lima e avisar o instrutor","Vocês dois pagam caro, mas o Lima não esquece. O instrutor mandou os dois sair.",{sa:-10,pe:12,mo:4,fa:10,rel:{lima:12},ag:"limaback:9"}]]},
 {id:"rancho",f:"t",c:"rancho",t:"A comida virou",x:"O almoço de campanha ficou o dia inteiro no sol. O arroz tem cheiro azedo. Você não come desde ontem e o instrutor avisou: quem não comer, não descansa.",o:[
 ["Comer assim mesmo","Horas depois, a barriga cobra. Você passa a noite no banheiro.",{sa:-12,fa:8}],
 ["Ficar sem comer","A fome pesa na marcha da tarde.",{fa:14,mo:-6,sa:-3}],
@@ -22,7 +22,7 @@ const EV=[
 ["Xingar o colega","Alívio rápido. Depois, a vergonha.",{pe:-8,es:-3,mo:-3}],
 ["Incentivar o colega a continuar","Ele termina e agradece depois.",{pe:10,fa:15,mo:3}]]},
 {id:"abuso",f:"t",c:"q",t:"Passou do limite",x:"À noite, um instrutor humilha um recruta já no chão, em frente a todos, e manda que ele repita a ofensa a si mesmo. Não é treino. Todo mundo percebe.",o:[
-["Registrar a denúncia depois com a ouvidoria","Demora, e há risco. Mas alguém te ouviu e a conduta foi apurada.",{es:12,ds:3,pe:8,mo:4}],
+["Registrar a denúncia depois com a ouvidoria","Demora, e há risco. Mas alguém te ouviu e a conduta foi apurada.",{es:12,ds:3,pe:8,mo:4,ag:"denunciaret:8"}],
 ["Ficar quieto","Você se protege. A cena volta à noite.",{es:10,mo:-8}],
 ["Confortar o recruta depois","Um gesto simples. Ele diz que nunca vai esquecer.",{pe:12,mo:5,es:4}]]},
 {id:"mata",f:"t",c:"mata",t:"Quatro dias de chuva na mata",x:"No acampamento, a barraca alagou, o fogão não acende e os insetos não deixam dormir. O coturno nunca mais seca.",o:[
@@ -38,11 +38,11 @@ const EV=[
 ["Atirar rápido para acabar","Resultado fraco.",{ds:-3,es:3}],
 ["Pedir para repetir","O instrutor deixa, mas anota.",{mo:2,ds:2,fa:4}]]},
 {id:"emprest",f:"r",rep:1,c:"aloj",t:"Empréstimo",x:"Um colega com a mãe doente pede R$ 80 emprestados. Ele jura que paga no dia do soldo.",o:[
-["Emprestar","Ele paga só no mês seguinte, mas agradece de verdade.",{di:-80,pe:10,mo:3}],
+["Emprestar","Ele paga só no mês seguinte, mas agradece de verdade.",{di:-80,pe:10,mo:3,ag:"empresret:5",rel:{bezerra:4}}],
 ["Dizer que não tem","A mentira pesa.",{pe:-4,mo:-2}],
 ["Emprestar metade","Uma solução honesta.",{di:-40,pe:5}]]},
 {id:"febre",f:"r",rep:1,c:"aloj",t:"Febre escondida",x:"Um colega esconde que está com febre alta e dores no corpo para não perder a folga. Você percebe que ele está pior.",o:[
-["Levá-lo à enfermaria","Ele fica com raiva, mas era dengue. A decisão foi certa.",{pe:6,ds:3,es:3}],
+["Levá-lo à enfermaria","Ele fica com raiva, mas era dengue. A decisão foi certa.",{pe:6,ds:3,es:3,ag:"febreret:6"}],
 ["Dar um remédio e deixar quieto","Ele piora de noite.",{es:12,mo:-6,pe:-3}],
 ["Avisar o sargento","O sargento resolve, mas você virou X-9 para alguns.",{pe:-5,ds:5}]]},
 {id:"ordem",f:"r",rep:1,c:"q",t:"Ordem estranha",x:"Um sargento pede que você assine um relatório de serviço que não foi feito. 'É só formalidade', ele diz.",o:[
@@ -135,15 +135,15 @@ const EV=[
 ["Manter a posição","Ordem é ordem, mas o peso fica.",{ds:5,es:8,mo:-4}],
 ["Pedir um intervalo coletivo","O cabo concede. Água para todos.",{pe:6,mo:3,fa:-5}]]},
 {id:"novato",f:"r",c:"aloj",cond:g=>g.w>=12&&g.ds>=45,t:"O novato",x:"Chegou uma turma nova. Um recruta de 18 anos não sabe nem montar a cama. Ele te olha como quem lembra de você no começo.",o:[
-["Ensinar ele com paciência","Você vira referência. Isso muda a forma como te olham.",{pe:9,ds:3,mo:4,fa:6,fl:{mentor:1}}],
+["Ensinar ele com paciência","Você vira referência. Isso muda a forma como te olham.",{pe:9,ds:3,mo:4,fa:6,fl:{mentor:1},ag:"novatoret:10"}],
 ["Mostrar o básico e voltar ao seu","Funciona, e é só isso.",{pe:2}],
 ["Deixar que ele se vire","Ele se vira, com algum dano.",{pe:-4,mo:-3}]]},
 {id:"apoio",f:"r",c:"guarda",cond:g=>g.es>=45,t:"Alguém perguntou",x:"O sargento percebe seu olhar vazio. Diz que o quartel tem psicólogo e capelão, e que ninguém vai te julgar. Você sabe que está no limite.",o:[
-["Marcar uma conversa","Você fala por quarenta minutos. Alguém ouviu de verdade. Pedir ajuda não é fraqueza.",{es:-18,mo:8,fl:{ajuda:1}}],
+["Marcar uma conversa","Você fala por quarenta minutos. Alguém ouviu de verdade. Pedir ajuda não é fraqueza.",{es:-18,mo:8,fl:{ajuda:1},ag:"apoioret:6"}],
 ["Dizer que está tudo bem","Ele aceita, com a sobrancelha levantada. Ainda tem tempo de voltar atrás.",{es:4,mo:-3}],
 ["Procurar um colega para desabafar","Uma conversa informal ajuda, ainda que pouco.",{es:-8,pe:6,mo:3}]]},
 {id:"violao",f:"r",c:"aloj",t:"Violão no alojamento",x:"Um soldado do Nordeste traz o violão escondido. Depois do toque de silêncio, a tropa canta baixinho, quase sussurrando.",o:[
-["Cantar junto","Duas músicas e a saudade dá uma trégua.",{mo:8,pe:6,fa:3}],
+["Cantar junto","Duas músicas e a saudade dá uma trégua.",{mo:8,pe:6,fa:3,rel:{bezerra:8}}],
 ["Ouvir de olhos fechados","A voz dele te leva para outro lugar.",{mo:6,es:-6}],
 ["Avisar que o sargento vem","Todos guardam rápido. Você salvou a noite.",{pe:6,ds:-2}]]},
 {id:"edital",f:"r",c:"aloj",cond:g=>g.w>=18,t:"O edital no mural",x:"No mural do quartel, um edital de concurso público e uma bolsa de curso técnico. Para tentar, precisaria estudar nas noites livres.",o:[
@@ -225,11 +225,162 @@ const EV=[
 {id:"voltar",f:"k",c:"carta",n:1,t:"Pedido de casa",x:"A família escreve: o pai está cansado, a roça precisa de braços. Dizem que entendem se você não puder, mas dá para ouvir o pedido.",o:[
 ["Prometer visitar mais","Você vai sempre que dá.",{fm:8,fa:8,di:-80}],
 ["Falar em dar baixa","A ideia fica no ar.",{fm:10,mo:-3,es:6}],
-["Explicar que seu lugar é aqui","Eles aceitam, com um nó na garganta.",{fm:-6,ds:3}]]}
+["Explicar que seu lugar é aqui","Eles aceitam, com um nó na garganta.",{fm:-6,ds:3}]]},
+// ---- Expansão 2: colegas fixos, consequências que voltam (f:"z" = só aparece quando agendada) ----
+{id:"banho",f:"t",c:"aloj",t:"Banho gelado",x:"O chuveiro só tem água fria e vinte soldados esperam na fila. O Cabo Dias avisa que quem demorar mais de um minuto perde o café.",o:[
+["Entrar gritando e sair correndo","A tropa ri alto. Você ganhou o dia.",{mo:3,pe:4,sa:-2}],
+["Esperar o último e tomar com calma","O café acabou, o corpo agradeceu.",{sa:3,mo:-3,fa:-3}],
+["Dar a vez a quem está tremendo","Gesto pequeno, bem notado.",{pe:6,rel:{lima:4}}]]},
+{id:"cantoria",f:"t",c:"marcha",t:"Corrida cantando",x:"Corrida matinal, cantando a canção da companhia. Sua voz desafina e todos ouvem. O Cabo Dias gosta de quem canta alto.",o:[
+["Cantar o mais alto que puder","A tropa aprova, e a garganta pede água.",{mo:5,pe:5,fa:8,rel:{dias:6}}],
+["Cantar baixinho","Ninguém repara, e ninguém sente falta.",{fa:5}],
+["Ficar quieto","O cabo anota seu silêncio.",{ds:-3,rel:{dias:-4}}]]},
+{id:"moura",f:"r",c:"q",t:"A boina torta",x:"O Sargento Moura te flagra com a boina torta. Ele é duro, mas tem fama de justo. A tropa observa de longe.",o:[
+["Assumir o erro","Ele assente e segue em frente.",{ds:5,rel:{moura:8}}],
+["Justificar o atraso","Ele escuta de braços cruzados e anota.",{ds:-3,es:4,rel:{moura:-5}}],
+["Pedir desculpa e consertar","Resolve rápido.",{ds:3,rel:{moura:4}}]]},
+{id:"dias",f:"r",c:"aloj",t:"A peça do Cabo Dias",x:"O Cabo Dias esconde sua bota e jura que a inspeção vem aí. Todo mundo espera seu drama.",o:[
+["Rir e procurar a bota","Acha embaixo da cama dele. A turma vai ao chão.",{pe:6,mo:3,rel:{dias:8}}],
+["Reclamar com o sargento","Resolve, e te chamam de dedo-duro.",{ds:3,pe:-5,rel:{dias:-8}}],
+["Devolver na mesma moeda","Guerra declarada. Vai render.",{pe:8,mo:5,ds:-3,rel:{dias:5}}]]},
+{id:"forro",f:"r",c:"rancho",t:"Forró no pátio",x:"O Soldado Bezerra, de Caruaru, arrumou uma sanfona e convenceu o sargento. O pátio ganhou luz de lanterna e cheiro de milho.",o:[
+["Dançar sem vergonha","Você pisa em dois pés e ganha uma amizade.",{mo:9,pe:6,fa:5,rel:{bezerra:8}}],
+["Ajudar a montar a festa","Trabalho invisível, e o Bezerra agradece.",{ds:3,pe:4,fa:8,rel:{bezerra:5}}],
+["Ficar de longe","Você só olha.",{mo:-2}]]},
+{id:"radio",f:"r",c:"aloj",t:"Gol aos 47",x:"Depois do toque de silêncio, alguém sintoniza o rádio baixinho. Decisão no final do jogo, e o time de metade do alojamento está perdendo.",o:[
+["Comemorar baixinho com a tropa","O gol sai. Vinte abafam um grito no travesseiro.",{mo:7,pe:5}],
+["Avisar que o sargento vem","Todos escondem. Salvou a noite.",{ds:2,pe:2}],
+["Dormir mesmo assim","Amanhã você sabe o resultado.",{fa:-6}]]},
+{id:"furriel",f:"r",c:"cidade",t:"O soldo veio errado",x:"O contracheque chegou com cem reais a menos. Você nunca soube direito como se lê aquele papel.",o:[
+["Reclamar na seção pessoal","O erro era deles, e o valor volta no mês seguinte.",{di:100,ds:2,es:4}],
+["Deixar para lá","Cem reais fazem falta.",{es:5,mo:-3}],
+["Pedir ajuda ao Sargento Moura","Ele explica o papel e resolve em dez minutos.",{di:100,rel:{moura:5},ds:2}]]},
+{id:"chuvaguarda",f:"r",c:"guarda",t:"Guarda na chuva",x:"Guarda das 2h às 4h sob chuva grossa. A capa está furada e o Lima, no posto ao lado, tremendo.",o:[
+["Aguentar firme","A água escorre pelas costas. A guarda acaba.",{sa:-5,ds:4,fa:8}],
+["Se abrigar na guarita","Mais seco, e menos regra.",{ds:-6,sa:3}],
+["Dividir a capa com o Lima","Dois molhados, e uma amizade.",{pe:6,sa:-3,rel:{lima:6}}]]},
+{id:"nogueira",f:"r",c:"q",cond:g=>g.w>=14,t:"O Capitão pergunta",x:"O Capitão Nogueira te para no corredor. Pergunta, sem pressa, o que você pretende fazer da vida depois do quartel. Ninguém tinha perguntado isso antes.",o:[
+["Falar do sonho de estudar","Ele anota um nome de curso e diz para você procurar o setor de ensino.",{mo:5,ds:3,rel:{nogueira:8},fl:{est:1}}],
+["Falar de seguir carreira","Ele sorri e diz que precisa de gente que fica.",{ds:4,rel:{nogueira:5}}],
+["Dizer que não sabe","Ele diz que está tudo bem não saber ainda.",{es:3,mo:-2,rel:{nogueira:2}}]]},
+{id:"cinema",f:"f",c:"cidade",t:"Trinta reais",x:"Folga, R$ 30 no bolso. O cinema custa quase tudo. O pastel da esquina custa pouco, e a calçada é de graça.",o:[
+["Ir ao cinema","Duas horas de outro mundo.",{di:-30,mo:8,fa:-8}],
+["Pastel e caminhada","Sol, praça e gente passando.",{di:-12,mo:4,es:-3}],
+["Guardar tudo","Disciplina de formiga, e um pouco de tédio.",{ds:2,mo:-2}]]},
+{id:"feira",f:"f",n:1,c:"cidade",t:"Presente na feira",x:"Na feira livre perto de casa, uma blusa de crochê lembra sua mãe. O preço dói um pouco.",o:[
+["Comprar e levar","Ela faz de conta que não gostou. Usa a semana toda.",{di:-70,fm:8,mo:4}],
+["Só olhar","Fica a vontade.",{fm:-2}],
+["Comprar uma menor","Cabe no bolso, cabe no coração.",{di:-30,fm:4}]]},
+{id:"rodoviaria",f:"f",c:"cidade",t:"O ônibus que não veio",x:"Domingo à noite, o ônibus de volta atrasou. A apresentação no quartel é às 22h, e o relógio da rodoviária não perdoa.",o:[
+["Pegar carona e arriscar","Chega em cima da hora, e o coração na boca.",{es:8,fa:8,ds:2}],
+["Ligar para o quartel e avisar","O sargento atende, resmunga e anota.",{ds:3,es:5}],
+["Correr até a outra estação","Perde o fôlego e chega a tempo.",{fa:12,ds:3}]]},
+{id:"igreja",f:"f",c:"cidade",t:"A porta aberta",x:"Num domingo, você passa por uma igreja de portas abertas. Dentro, o café e os bolos prometem mais do que o culto.",o:[
+["Entrar e ficar para o café","Ninguém pergunta quem é você. Ficam felizes por você estar ali.",{mo:7,es:-5,di:-5}],
+["Ficar do lado de fora","Ouve a música de longe.",{mo:2}],
+["Ajudar a servir","Mãos úteis e uma conversa boa.",{mo:6,pe:2,fa:4}]]},
+{id:"cartaamiga",f:"c",c:"carta",t:"Notícias de quem saiu",x:"Chega carta de um ex-colega de pelotão. Deu baixa há seis meses e agora dirige um caminhão. Diz que sente saudade da bagunça, e do rancho também.",o:[
+["Responder na hora","A resposta cruza o Brasil.",{mo:5,pe:4}],
+["Guardar para responder depois","Fica na gaveta, mas fica.",{mo:2}],
+["Ler em voz alta no alojamento","A tropa vira plateia.",{pe:7,mo:4}]]},
+{id:"cartairma",f:"c",n:1,c:"carta",t:"Aniversário da irmã",x:"Sua irmã mais nova vai fazer 15 anos. Escreve dizendo que não precisa de nada, mas pede para você estar na festa.",o:[
+["Pedir dispensa para ir","Você chega de surpresa. Ela chora no portão.",{fm:12,mo:8,ds:-3,di:-40}],
+["Mandar um presente","Chega no dia, mas sem você.",{di:-60,fm:5}],
+["Ligar na hora da festa","Ela atende no meio do barulho e te põe no viva-voz.",{fm:6,mo:4,di:-10}]]},
+{id:"cartarede",f:"c",p:1,c:"carta",t:"A assistente social",x:"Dona Marta, a assistente social do abrigo, escreve. Ela diz que lembrou do seu nome na lista dos que 'se deram bem' e que existe uma vaga em curso técnico gratuito.",o:[
+["Responder e pedir informações","Primeira vez que alguém te vê como alguém com futuro.",{mo:8,fl:{est:1},es:-4}],
+["Responder só agradecendo","Poucas linhas, muito peso.",{mo:6}],
+["Não responder","Passou raiva, ou medo, ou os dois.",{mo:-3,es:3}]]},
+{id:"namoro",f:"c",n:1,c:"carta",t:"Saudade que cobra",x:"Seu namorado(a) escreve que está cansado(a) de esperar e dos poucos encontros. Não é ameaça, é cansaço.",o:[
+["Conversar com sinceridade","Longa carta de volta, e uma promessa de tentar.",{fm:6,es:5,mo:-2}],
+["Prometer que vai melhorar","Uma promessa difícil de cumprir.",{fm:3,es:6}],
+["Aceitar que acabou","Dói por dentro, e fica mais leve.",{fm:-8,mo:-6,es:-2}]]},
+{id:"desabamento",f:"m",c:"rio",t:"Deslizamento na serra",x:"Depois de dias de chuva, uma encosta cedeu na serra do Rio de Janeiro. O Exército apoia a Defesa Civil na busca e no abrigo de famílias.",o:[
+["Ajudar na remoção de entulho","Horas de pá e lama, e uma família que volta a respirar.",{fa:22,sa:-5,pe:8,mo:4,es:10}],
+["Organizar o abrigo","Colchão, água, lista de nomes.",{fa:14,pe:6,ds:5,mo:5}],
+["Fazer a logística de suprimentos","Bastidor que segura a linha da frente.",{fa:10,ds:6}]]},
+{id:"eleicao",f:"m",c:"fronteira",t:"Urnas no rio",x:"Em Tefé (AM), o Exército transporta urnas por barco até comunidades sem estrada. A votação não pode esperar a água subir.",o:[
+["Cuidar do transporte","Água, calor e muito silêncio.",{fa:14,ds:6}],
+["Conversar com quem espera a urna","Gente de longe, esperando como quem espera uma festa.",{mo:7,es:-4,fa:6}],
+["Ficar de vigia no barco","Noite no rio, o barulho dos bichos.",{fa:10,es:3,ds:3}]]},
+{id:"vacina",f:"m",c:"rio",t:"Vacina no Marajó",x:"No Marajó, a campanha de vacinação chega em barco de madeira. Crianças correm para a beira do rio. O ribeirinho agradece em silêncio.",o:[
+["Ajudar a equipe de saúde","Trabalho de formiga, e muita gente protegida.",{fa:14,mo:8,pe:4}],
+["Brincar com as crianças na fila","Você ganha um desenho feito com caneta.",{mo:9,es:-6}],
+["Cuidar do barco","Longas horas de espera sob o sol.",{fa:10,ds:4}]]},
+{id:"promo",f:"k",c:"parada",cond:g=>g.ds>=50,t:"Promoção",x:"Seu nome está no boletim. Na formatura, o Sargento Moura prende a divisa no seu ombro sem dizer uma palavra, só um aperto de mão.",o:[
+["Aceitar com orgulho","Anos de esforço num segundo.",{mo:12,ds:5,es:-6,rel:{moura:8}}],
+["Dedicar ao pelotão","Seus amigos sentem.",{pe:10,mo:6}],
+["Ligar para casa","A voz do outro lado treme.",{fm:8,mo:8}]]},
+{id:"turno",f:"k",c:"guarda",t:"Escala dobrada",x:"Faltam homens na unidade e sua escala foi dobrada por duas semanas. O sono vira luxo.",o:[
+["Aceitar e cumprir","Cumpre, com olheiras fundas.",{fa:22,sa:-4,ds:5}],
+["Pedir revezamento","O capitão ajusta o rodízio. Alguém reclama.",{fa:8,pe:-3,rel:{nogueira:3}}],
+["Se oferecer para ajudar a reorganizar","Você vira parte da solução.",{fa:15,ds:6,pe:4,rel:{nogueira:5}}]]},
+{id:"reencontro",f:"k",c:"cidade",t:"Um amigo de infância",x:"Na rua, de folga, um amigo de escola te reconhece de farda. Hoje ele tem um negócio, dois filhos e muita conversa. Pergunta se você não cansa.",o:[
+["Contar a verdade","Nem tudo é bom, nem tudo é ruim.",{mo:3,es:-4}],
+["Falar só das coisas boas","Orgulho dos dois lados.",{mo:2,es:3}],
+["Pedir o contato dele","Quem sabe um dia.",{mo:4,fl:{est:1}}]]},
+{id:"sobrinho",f:"k",c:"carta",n:1,t:"Nasceu seu sobrinho",x:"Em casa, a família te liga: nasceu seu sobrinho. A distância pesa de um jeito novo.",o:[
+["Pedir licença para conhecer","Você segura o bebê. Fica sem palavras.",{fm:10,mo:8,ds:-3}],
+["Mandar presente","Uma roupinha, uma carta.",{di:-80,fm:5}],
+["Ligar toda semana","Aprende a ouvir ele fazer barulhinho.",{fm:5,mo:4,di:-10}]]},
+{id:"limaback",f:"z",c:"agua",t:"Lima te procura",x:"O Lima te para no pátio com um sorriso torto. Meses atrás ele quase não aguentou a madrugada na água. Hoje foi aprovado no teste de tiro e quer contar primeiro para você.",o:[
+["Abraçar e comemorar","Ele pisca rápido, tentando não chorar.",{mo:7,pe:6,rel:{lima:8}}],
+["Perguntar como ele conseguiu","Ele conta, e você aprende junto.",{mo:4,ds:3,rel:{lima:5}}],
+["Chamar ele para um lanche","Cantina, dois salgados, uma amizade.",{di:-15,mo:5,rel:{lima:6}}]]},
+{id:"denunciaret",f:"z",c:"q",t:"A resposta",x:"O Capitão Nogueira te chama sozinho. O instrutor foi afastado depois da apuração. Ele diz que você agiu certo, e que isso pode ter um custo entre alguns colegas.",o:[
+["Agradecer e seguir","Sente o peso saindo dos ombros.",{es:-10,mo:6,rel:{nogueira:6}}],
+["Perguntar pelo recruta","Ele está bem, e foi transferido de companhia.",{es:-6,mo:5,pe:3}],
+["Pedir discrição","O capitão promete. E cumpre.",{es:-4,ds:3}]]},
+{id:"novatoret",f:"z",c:"parada",t:"O novato cresceu",x:"O recruta que você ensinou passou na avaliação e foi destaque. Na formatura, ele aponta para você na plateia e fala baixinho 'foi o senhor'.",o:[
+["Sorrir e acenar","Orgulho sem alarde.",{mo:9,ds:3,pe:5}],
+["Dizer que foi mérito dele","Humildade, e é verdade.",{mo:6,pe:7}],
+["Fingir que não viu","Para não emocionar.",{mo:4}]]},
+{id:"empresret",f:"z",c:"aloj",t:"Dívida paga",x:"O colega a quem você emprestou dinheiro volta com o valor inteiro, uma cartela de bala e um 'nunca esqueci'. Era o Soldado Bezerra.",o:[
+["Aceitar o dinheiro","Honra de ambos os lados.",{di:80,mo:3,rel:{bezerra:5}}],
+["Dizer que não precisa","Ele insiste, e você aceita metade.",{di:40,pe:5,rel:{bezerra:7}}],
+["Dividir a bala com o pelotão","Sobra uma para cada um.",{pe:6,mo:3}]]},
+{id:"febreret",f:"z",c:"aloj",t:"Visita da enfermaria",x:"O colega que você levou à enfermaria voltou. Era dengue mesmo, e o médico disse que a demora poderia ter piorado. Ele traz um pacote de biscoito.",o:[
+["Receber o agradecimento","Ele aperta sua mão por mais tempo que o normal.",{pe:8,mo:5}],
+["Dizer que qualquer um faria","Talvez, talvez não.",{pe:5,ds:2}],
+["Dividir o biscoito","Alojamento inteiro come.",{pe:8,mo:4}]]},
+{id:"apoioret",f:"z",c:"guarda",t:"Segunda conversa",x:"O Sargento te lembra de voltar à sala do psicólogo. Você pensa em faltar, mas a cadeira já tem seu nome na agenda.",o:[
+["Ir de novo","A segunda conversa é mais fácil. Ele te dá uma tarefa simples: dormir cedo.",{es:-12,mo:6,sa:3}],
+["Ir só para ter o papel carimbado","Ainda ajuda um pouco.",{es:-5}],
+["Faltar","Amanhã você tenta de novo.",{es:3,mo:-2}]]}
 ];
 
 // Cenas: uma composição própria por situação. [fundo, "peça,x,y,escala,cor,rotação;..."]
 const SC={
+banho:["i","bd,70;ln,200,60;p,150,130,1,#c9a54a;p,220;p,290"],
+cantoria:["a","fl,330;p,70;p,120;p,170;p,220;p,270,130,1,#c9a54a"],
+moura:["i","ln,300,70;bk,300;p,130,130,1.2,#c9a54a;p,200,130,1.3"],
+dias:["i","bd,90;bd,310;p,150,130,1,#c9a54a;p,200;p,250,130,1.1,#8a5a2a"],
+forro:["a","ln,100,60;ln,200,50;ln,300,60;gt,200,130;p,120;p,160;p,240,130,1,#c9a54a;p,280"],
+radio:["n","bd,70;bd,330;ln,200,100;p,170;p,230,130,1,#c9a54a;bl,200"],
+furriel:["i","bk,200,130,1.8;en,200,95,1.5;p,110,130,1,#c9a54a;p,300,130,1.2"],
+chuvaguarda:["r","gtw,200;rn;p,200,130,1.2,#c9a54a;p,300"],
+nogueira:["i","bk,260;fl,340;ln,260,60;p,130,130,1,#c9a54a;p,200,130,1.3"],
+cinema:["n","bu,120;bu,290;ln,200,80;p,200,130,1,#c9a54a"],
+feira:["d","tb,100,130,1.6;tb,300,130,1.6;br,100,110;p,200,130,1,#c9a54a;sn,350,30"],
+rodoviaria:["a","bs,280,130,1.2;bx,160;p,100,130,1,#c9a54a"],
+igreja:["a","h,90,130,1.8,#d8d0b0;ln,90,50;p,200,130,1,#c9a54a;p,260;p,300"],
+cartaamiga:["i","en,200,105,1.6;ht,300,100;p,110,130,1,#c9a54a"],
+cartairma:["i","en,140,110,1.4;ht,260,100;bd,320"],
+cartarede:["d","h,80,130,1.3;en,200,105,1.6;p,300,130,1,#c9a54a"],
+namoro:["a","ht,200,80;bs,100,130;p,310,130,1,#c9a54a"],
+desabamento:["r","rn;mt,200,130;bu,100,130;sk,150,100;bx,320;p,250,130,1,#c9a54a"],
+eleicao:["g","t,40;t,360;w,120;bt,200,126,1.5;bx,185,100;p,225,92,.8"],
+vacina:["g","t,40;t,360;p,300;w,120;bt,190,126,1.8;cr,190,88"],
+promo:["d","fl,330;sn,350,30;bx,70;p,120;p,170;p,220,130,1.1,#c9a54a"],
+turno:["n","m,60,40;gtw,300;ln,300,90;p,130,130,1.2;p,200,130,1,#c9a54a"],
+reencontro:["a","bu,120;bu,290;bs,350;p,170;p,230,130,1,#c9a54a"],
+sobrinho:["a","h,300,130,1.5;ht,300,60;bs,100;p,200,130,1,#c9a54a"],
+limaback:["d","sn,340,35;ht,200,70;p,150,130,1,#c9a54a;p,240,130,1.1"],
+denunciaret:["i","bk,260;en,260,95;fl,340;p,140,130,1.2,#c9a54a;p,210,130,1.3"],
+novatoret:["d","fl,330;sn,350,35;p,130;p,190,130,1,#c9a54a;p,250,130,.9"],
+empresret:["i","bd,300;br,100,118;en,260,120;p,150,130,1,#c9a54a;p,210"],
+febreret:["i","bd,300;br,170,118;p,120,130,1,#c9a54a;p,230,130,1.1"],
+apoioret:["i","cr,320,130;ht,200,40;ln,250,65;p,140,130,1,#c9a54a;p,200,130,1.2"],
 agua:["n","m,330,35;p,90,100;p,150,100;p,210,100;p,270,100;p,320,100,1,#c9a54a;w,112"],
 rancho:["s","tb,200,130,2.6;p,80;p,320;sk,200,100;br,150,118"],
 marcha:["c","mt,200,130;sn,340,35;p,60;p,110;p,160;p,210;p,260,130,1,#c9a54a"],

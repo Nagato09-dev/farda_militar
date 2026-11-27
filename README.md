@@ -1,4 +1,4 @@
-# FARDA
+# FARDA — versão 2.2
 
 > Simulador de vida militar no Brasil, criado por [Gabriel Lúcio de Araújo](https://github.com/gabrielaraujo-eng).
 
@@ -7,44 +7,60 @@
     <img src="./assets/farda-banner.png" alt="Banner original do FARDA: cena noturna do quartel com recrutas e indicadores de saúde, fadiga e moral do jogo" width="100%" />
   </a>
 </p>
-<p align="center"><strong><a href="https://gabrielaraujo-eng.github.io/farda_militar/">▶ Jogar FARDA</a></strong></p>
+<p align="center"><strong><a href="https://gabrielaraujo-eng.github.io/farda_militar/">▶ Jogar FARDA 2.2</a></strong></p>
 
-**FARDA** é um jogo de escolhas em que cada semana de serviço cobra uma decisão. Saúde, fadiga, moral, estresse, pelotão, disciplina, família e dinheiro mudam conforme o que você responde, e a história vai sendo escrita no diário do personagem.
+**FARDA 2.2** é um jogo narrativo de escolhas sobre a vida militar no Brasil. A cada semana, suas decisões alteram saúde, fadiga, moral, estresse, pelotão, disciplina, família e dinheiro — e algumas consequências voltam mais tarde.
 
 ## Jogar
 
-- **[Abrir FARDA no GitHub Pages](https://gabrielaraujo-eng.github.io/farda_militar/)**
+- **[Abrir FARDA 2.2 no GitHub Pages](https://gabrielaraujo-eng.github.io/farda_militar/)**
 
-## Modos
+## Versões
+
+- **Atual:** 2.2, publicada na raiz do repositório.
+- **Anterior:** [2.1, arquivada em `versoes-antigas/farda2.1/`](https://github.com/gabrielaraujo-eng/farda_militar/tree/main/versoes-antigas/farda2.1).
+- **Primeira versão:** [1.0, arquivada em `versoes-antigas/farda1.0/`](https://github.com/gabrielaraujo-eng/farda_militar/tree/main/versoes-antigas/farda1.0).
+
+## A favorita do desenvolvedor
+
+A versão favorita do desenvolvedor é a **2.1**.
+
+## Modos de jogo
 
 | Modo | Proposta |
 | --- | --- |
 | **Serviço Obrigatório** | Você é incorporado como conscrito, do alistamento ao desligamento, e decide se fica ou vai embora. |
 | **Carreira** | Anos de farda: cursos, promoções, transferências e a vida que corre lá fora enquanto você serve. |
-| **Realidade** | Monte o personagem com a sua situação (renda, família, dívidas). O que acontece, fica. |
-| **Vida Difícil** | Sem pai, sem mãe, sem ninguém. O quartel é a única casa, não por gosto, mas por falta de escolha. |
+| **Realidade** | Monte o personagem com a sua situação familiar e financeira. O que acontece fica. |
+| **Vida Difícil** | Sem pai, sem mãe, sem ninguém. O quartel é a única casa disponível, não por escolha, mas por falta de opção. |
+
+## O que há na versão 2.2
+
+- **86 situações** de treino, rotina, folga, cartas, missões e carreira, com cenas ilustradas em SVG.
+- Consequências recorrentes: escolhas podem afetar relações e fazer personagens ou situações voltarem.
+- Cinco pessoas fixas no pelotão, cada uma com nome, personalidade e relação própria.
+- Relatório mensal com resumo e gráfico dos atributos; mapa do Brasil com as missões cumpridas; e tela do pelotão.
+- Tutorial curto, som ambiente opcional, textos de abertura de fase e frases que variam com o moral.
+- **18 conquistas**, três espaços de salvamento, diário e exportação/importação do progresso.
+- Oito rotas especiais de desfecho, além dos finais por trajetória.
 
 ## Como funciona
 
-- Cada semana apresenta uma situação com duas ou três escolhas, e cada escolha altera os atributos do personagem.
-- A versão expandida oferece 56 situações com cenas SVG próprias, incluindo operações de apoio e missões de fronteira, além de oito rotas especiais de finais condicionadas à trajetória.
-- O soldo cai a cada quatro semanas, com descontos conforme dívidas e família.
-- Fadiga acumulada cobra a saúde, e estresse no limite encerra a história.
-- A cada ano de serviço aparece a decisão de continuar servindo ou dar baixa.
-- Há conquistas, três espaços de salvamento e um diário com tudo o que aconteceu.
-- O progresso fica no `localStorage` do navegador; a tela **Salvar e importar** gera um código para levar o personagem a outro aparelho.
-
-Depois abra <http://localhost:8000>.
+Cada semana apresenta uma situação com escolhas que alteram os atributos e os laços do personagem. O soldo é pago a cada quatro semanas; fadiga acumulada afeta a saúde, e estresse extremo pode encerrar a história. O progresso fica no `localStorage` do navegador.
 
 ## Estrutura
 
 ```text
 .
-├── index.html      # página do jogo
-├── style.css       # estilos da interface
-├── js/data.js      # eventos, escolhas e efeitos
-├── js/game.js      # telas, regras e salvamento
-└── README.md
+├── index.html
+├── style.css
+├── js/
+│   ├── data.js
+│   └── game.js
+├── assets/
+└── versoes-antigas/
+    ├── farda1.0/
+    └── farda2.1/
 ```
 
 ## Aviso
