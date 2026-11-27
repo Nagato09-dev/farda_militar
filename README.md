@@ -34,14 +34,6 @@
 - Há conquistas, três espaços de salvamento e um diário com tudo o que aconteceu.
 - O progresso fica no `localStorage` do navegador; a tela **Salvar e importar** gera um código para levar o personagem a outro aparelho.
 
-## Rodar localmente
-
-O projeto é estático, sem build e sem dependências:
-
-```bash
-python3 -m http.server 8000
-```
-
 Depois abra <http://localhost:8000>.
 
 ## Estrutura
