@@ -1,4 +1,4 @@
-# FARDA — versão 3.1
+# FARDA — versão 3.2.1
 
 > Simulador de vida militar no Brasil, criado por [Gabriel Lúcio de Araújo](https://github.com/gabrielaraujo-eng).
 
@@ -7,13 +7,13 @@
     <img src="./assets/farda-banner.png" alt="Banner original do FARDA: cena noturna do quartel com recrutas e indicadores de saúde, fadiga e moral do jogo" width="100%" />
   </a>
 </p>
-<p align="center"><strong><a href="https://gabrielaraujo-eng.github.io/farda_militar/">▶ Jogar FARDA 3.1</a></strong></p>
+<p align="center"><strong><a href="https://gabrielaraujo-eng.github.io/farda_militar/">▶ Jogar FARDA 3.2.1</a></strong></p>
 
-**FARDA 3.1** é uma evolução do simulador narrativo de vida militar no Brasil. O jogador atravessa semanas com agenda variável, escolhas, missões, desafios, relações e consequências. O calendário possui sete dias, mas a gameplay não obriga o preenchimento de todos: cada semana apresenta de duas a quatro atividades relevantes, e os demais dias passam como rotina, descanso, deslocamento ou acontecimentos fora de cena.
+**FARDA 3.2.1** é uma evolução do simulador narrativo de vida militar no Brasil. O jogador atravessa semanas com agenda variável, escolhas, missões, desafios, relações e consequências. O calendário possui sete dias, mas a gameplay não obriga o preenchimento de todos: cada semana apresenta de duas a quatro atividades relevantes, e os demais dias passam como rotina, descanso, deslocamento ou acontecimentos fora de cena.
 
 ## Jogar
 
-- **[Abrir FARDA 3.1 no GitHub Pages](https://gabrielaraujo-eng.github.io/farda_militar/)**
+- **[Abrir FARDA 3.2.1 no GitHub Pages](https://gabrielaraujo-eng.github.io/farda_militar/)**
 
 ## Conteúdo atual
 
@@ -40,11 +40,14 @@ Os acontecimentos estaduais só aparecem quando o jogador está servindo no esta
 - Eventos específicos por estado e situações de rotina militar para reduzir repetição.
 - Responsividade para celular e controles adequados ao toque.
 
-## Conquistas 3.1
+## Conquistas 3.2
+
+A versão 3.2 reorganizou e ampliou o sistema de conquistas. A versão atual 3.2.1 contém a correção de navegação dos botões de retorno.
+
 
 O sistema de conquistas foi reorganizado em categorias e passou a exibir descrição, estado bloqueado/desbloqueado e barra de progresso. As conquistas antigas continuam compatíveis e foram incorporadas à seção **Legado** quando não possuem uma versão revisada.
 
-Há **43 conquistas exibidas** na versão 3.1, cobrindo:
+Há **43 conquistas exibidas** na versão 3.2.1, cobrindo:
 
 - trajetória e tempo de serviço;
 - atividades e rotina militar;
@@ -75,7 +78,7 @@ Itens permanentes aplicam seu efeito na compra. Consumíveis ficam no inventári
 
 ## Quatro modos de jogo
 
-Os quatro modos continuam funcionando, mas a FARDA 3.1 passa a respeitar melhor suas diferenças:
+Os quatro modos continuam funcionando, mas a FARDA 3.2.1 passa a respeitar melhor suas diferenças:
 
 | Modo | Funcionamento específico |
 | --- | --- |
