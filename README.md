@@ -84,6 +84,14 @@ A versão 3.2.1 foi arquivada em [`versoes-antigas/farda3.2.1/`](./versoes-antig
     └── farda3.2.1/
 ```
 
+## Créditos
+
+Idealização, design e desenvolvimento:
+
+**Gabriel Lúcio de Araújo**
+
+[GitHub: gabrielaraujo-eng](https://github.com/gabrielaraujo-eng)
+
 ## Aviso
 
 Obra de ficção inspirada na realidade do serviço militar brasileiro. Não glorifica a guerra e não representa posição oficial de instituição alguma.
