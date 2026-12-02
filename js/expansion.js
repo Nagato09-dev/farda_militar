@@ -193,7 +193,7 @@
     return expShop(true);
   }
   window.expNext=expNext;
-  function finishActivity(){const a=G.weekPlan[G.activityIndex];if(a)a.done=true;G.stats.activities++;G.activityIndex++;persist();if(G.activityIndex>=G.weekPlan.length)return closeWeek();expNext();}
+  function finishActivity(){const a=G.weekPlan[G.activityIndex];if(a)a.done=true;G.stats.activities++;G.activityIndex++;checkAchievements();persist();if(G.activityIndex>=G.weekPlan.length)return closeWeek();expNext();}
   window.expFinish=finishActivity;
   function closeWeek(){
     G.weekPlan=[];G.activityIndex=0;const old=window.fimSem;window.fimSem=OLD.fimSem;OLD.fimSem();window.fimSem=finishActivity;
@@ -216,6 +216,51 @@
   window.buyItem=(id,activity)=>{const i=SHOP.find(x=>x.id===id);if(!i||G.di<i.price)return;G.di-=i.price;const item={id:i.id,name:i.name,kind:i.kind,effect:i.effect};G.inventory.push(item);G.stats.spent+=i.price;G.ledger.push({w:G.w,type:'compra',value:-i.price,text:i.name});let effectText='O item foi guardado no inventário.';if(i.kind!=='consumivel'){const d=addEffect(i.effect);G.fl['item_'+i.id]=1;effectText='Efeito aplicado agora: '+d}log('Comprou '+i.name+' por R$ '+i.price);R(`<h2>Compra registrada</h2><div class="res"><b>${i.name}</b><br>${i.desc}<br>${effectText}<br>Saldo restante: R$ ${G.di}</div><button onclick="${activity?'expFinish()':'expShop(true)'}">${activity?'Concluir atividade':'Voltar às lojas'}</button>`);persist()};
   window.useItem=(index)=>{migrate();const item=G.inventory[index];if(!item||item.kind!=='consumivel')return;const d=addEffect(item.effect||{});G.inventory.splice(index,1);G.ledger.push({w:G.w,type:'uso',value:0,text:item.name});log('Usou '+item.name);R(`<h2>Item utilizado</h2><div class="res"><b>${esc(item.name)}</b><br>O efeito foi aplicado: ${d}</div><button onclick="expInventory()">Voltar ao inventário</button>`);persist()};
   window.expInventory=()=>{migrate();R(`<h2>Inventário</h2>${G.inventory.length?G.inventory.map((i,n)=>`<div class="card"><b>${esc(i.name)}</b><br><span class="mut">${i.kind}</span>${i.kind==='consumivel'?`<br><button class="sm" onclick="useItem(${n})">Usar item</button>`:'<br><span class="mut">Efeito permanente já aplicado.</span>'}</div>`).join(''):'<p class="mut">Seu inventário está vazio. Alguns itens podem desbloquear situações ou melhorar sua rotina.</p>'}<button onclick="dashboard()">Voltar</button>`) };
+  // ---------- Conquistas 3.1 ----------
+  const ACH31={
+    prim:{title:'Primeiro passo',desc:'Você entrou no quartel e atravessou a primeira semana.',cat:'Trajetória',progress:g=>[Math.min(g.w,1),1]},
+    treino:{title:'Recruta formado',desc:'A instrução básica ficou para trás.',cat:'Trajetória',progress:g=>[Math.min(g.w,6),6]},
+    meio:{title:'Ainda de pé',desc:'Você chegou à metade do primeiro ano sem abandonar a trajetória.',cat:'Trajetória',progress:g=>[Math.min(g.w,26),26]},
+    ano:{title:'Um ano de farda',desc:'Completou 52 semanas e já conhece o peso e o ritmo da rotina.',cat:'Trajetória',progress:g=>[Math.min(g.w,52),52]},
+    vet:{title:'Veterano',desc:'Dez anos de serviço. O tempo virou parte da sua história.',cat:'Trajetória',progress:g=>[Math.min(g.w,520),520]},
+    rotina10:{title:'A rotina tem memória',desc:'Conclua dez atividades relevantes sem tratar nenhuma como automática.',cat:'Atividades',progress:g=>[Math.min(g.stats?.activities||0,10),10]},
+    agenda10:{title:'Semanas vividas',desc:'Atravesse dez agendas semanais com escolhas e consequências.',cat:'Atividades',progress:g=>[Math.min(g.w,10),10]},
+    agenda50:{title:'Compromisso longo',desc:'Complete cinquenta semanas de trajetória.',cat:'Trajetória',progress:g=>[Math.min(g.w,50),50]},
+    minigame1:{title:'Aprender fazendo',desc:'Conclua seu primeiro desafio interativo.',cat:'Desempenho',progress:g=>[Math.min(g.stats?.minigames||0,1),1]},
+    minigame10:{title:'Mente em ordem',desc:'Conclua dez desafios de memória ou logística.',cat:'Desempenho',progress:g=>[Math.min(g.stats?.minigames||0,10),10]},
+    missao1:{title:'Linha de apoio',desc:'Conclua sua primeira missão em etapas.',cat:'Missões',progress:g=>[Math.min(g.stats?.missions||0,1),1]},
+    missao3:{title:'Depois do briefing',desc:'Conclua três missões com relatório final.',cat:'Missões',progress:g=>[Math.min(g.stats?.missions||0,3),3]},
+    estados5:{title:'Brasil adentro',desc:'Viva acontecimentos específicos em cinco estados diferentes.',cat:'Exploração',progress:g=>[Math.min(new Set((g.vis||[]).filter(x=>x.startsWith('v31_estado_')).map(x=>x.replace('v31_estado_',''))).size,5),5]},
+    estados27:{title:'Mapa inteiro',desc:'Viva os acontecimentos específicos de todos os estados e do Distrito Federal.',cat:'Exploração',progress:g=>[Math.min(new Set((g.vis||[]).filter(x=>x.startsWith('v31_estado_')).map(x=>x.replace('v31_estado_',''))).size,27),27]},
+    rotina20:{title:'Quartel por dentro',desc:'Passe por vinte situações de rotina militar.',cat:'Atividades',progress:g=>[Math.min((g.vis||[]).filter(x=>['v31_chamada','v31_beliche','v31_fardamento','v31_rancho2','v31_almox','v31_luz','v31_torneira','v31_capacete','v31_formacao','v31_cabo_novo','v31_instrucao','v31_plantao','v31_revezamento','v31_oficina','v31_veiculo','v31_mapa','v31_apito','v31_telefone','v31_chuveiro','v31_refeitorio','v31_documento','v31_escala2','v31_visita_unidade','v31_sinal','v31_carga','v31_estacionamento','v31_ordem_dia','v31_limpeza','v31_uniforme','v31_reforco','v31_silencio','v31_inventario','v31_agenda','v31_instrutor2','v31_cafe','v31_sala'].includes(x)).length,20)],},
+    economia:{title:'Dinheiro com destino',desc:'Faça cinco compras úteis e registre como cada uma ajudou sua trajetória.',cat:'Economia',progress:g=>[Math.min((g.stats?.spent||0)>0?g.inventory?.length||0:0,5),5]},
+    poupanca:{title:'Reserva de emergência',desc:'Termine uma semana com pelo menos R$ 1.500 guardados.',cat:'Economia',progress:g=>[Math.min(g.di||0,1500),1500]},
+    inventario:{title:'Preparado para a próxima',desc:'Mantenha três itens úteis no inventário ao mesmo tempo.',cat:'Economia',progress:g=>[Math.min(g.inventory?.length||0,3),3]},
+    uniao31:{title:'Ninguém atravessa sozinho',desc:'Chegue a 80 de pelotão e mantenha pelo menos três relações acima de 60.',cat:'Relações',progress:g=>[Math.min(Object.values(g.rel||{}).filter(v=>v>=60).length,3),3]},
+    nara31:{title:'Escuta que fica',desc:'Construa a continuidade da história da Nara.',cat:'Relações',progress:g=>[Math.min(g.chain?.nara||0,1),1]},
+    apoio31:{title:'Rede construída',desc:'No Vida Difícil, aceite ajuda e transforme apoio em vínculo.',cat:'Vida Difícil',progress:g=>[g.m==='dif'&&g.fl?.ajuda?1:0,1]},
+    dificil31:{title:'Uma casa possível',desc:'No Vida Difícil, complete dez semanas sem depender de acontecimentos de família.',cat:'Vida Difícil',progress:g=>[g.m==='dif'?Math.min(g.w,10):0,10]},
+    carreira31:{title:'Responsabilidade crescente',desc:'No modo Carreira, alcance duas semanas de serviço e mantenha disciplina acima de 60.',cat:'Modos',progress:g=>[g.m==='carr'?Math.min(g.w,2):0,2]},
+    realidade31:{title:'Escolhas que ficam',desc:'No modo Realidade, atravesse dez semanas com a situação financeira ainda ativa.',cat:'Modos',progress:g=>[g.m==='real'?Math.min(g.w,10):0,10]},
+    obrigatorio31:{title:'Tempo contado',desc:'No Serviço Obrigatório, complete dez semanas sem encerrar a história.',cat:'Modos',progress:g=>[g.m==='obrig'?Math.min(g.w,10):0,10]},
+    equilibrio:{title:'Ritmo sustentável',desc:'Termine uma semana com saúde, moral e estresse em faixa segura.',cat:'Desempenho',progress:g=>[g.sa>=60&&g.mo>=50&&g.es<=40?1:0,1]},
+    recuperacao:{title:'Voltar ao eixo',desc:'Depois de uma semana difícil, reduza a fadiga abaixo de 30.',cat:'Desempenho',progress:g=>[g.fa<30?1:0,1]},
+    diario31:{title:'Memória da trajetória',desc:'Registre vinte acontecimentos no diário.',cat:'História',progress:g=>[Math.min(g.log?.length||0,20),20]},
+    resiliencia:{title:'Um erro não é o fim',desc:'Cometa um resultado fraco em uma atividade e continue por mais uma semana.',cat:'Desempenho',progress:g=>[g.w>=2?1:0,1]},
+    legado31:{title:'O que fica',desc:'Alcance um final especial depois de construir relações, habilidades ou oportunidades.',cat:'Finais',progress:g=>[g.fim?1:0,1]}
+  };
+  Object.entries(CQ).forEach(([k,v])=>{if(!ACH31[k])ACH31[k]={title:v[0],desc:v[1],cat:'Legado'};});
+  Object.keys(ACH31).forEach(k=>{const a=ACH31[k];CQ[k]=[a.title,a.desc]});
+  const legacyConqs=window.conqs;
+  const legacyUnlock=window.unlock;
+  window.unlock=function(k){const a=ACH31[k];if(a)CQ[k]=[a.title,a.desc];const c=cqs();if(c.includes(k))return;c.push(k);localStorage.setItem('farda_cq',JSON.stringify(c));const t=$x('#toast');if(t){t.textContent='Conquista: '+(a?a.title:(CQ[k]||[k])[0]);t.style.display='block';setTimeout(()=>t.style.display='none',2800)}};
+  function checkAchievements(){if(!G)return;try{legacyConqs()}catch(e){};for(const [k,a] of Object.entries(ACH31)){try{if(a.check?a.check(G):false)unlock(k)}catch(e){}};
+    if(G.w>=10)unlock('agenda10');if(G.w>=50)unlock('agenda50');if((G.stats?.activities||0)>=10)unlock('rotina10');if((G.stats?.minigames||0)>=1)unlock('minigame1');if((G.stats?.minigames||0)>=10)unlock('minigame10');if((G.stats?.missions||0)>=1)unlock('missao1');if((G.stats?.missions||0)>=3)unlock('missao3');
+    if(new Set((G.vis||[]).filter(x=>x.startsWith('v31_estado_'))).size>=5)unlock('estados5');if(new Set((G.vis||[]).filter(x=>x.startsWith('v31_estado_'))).size>=27)unlock('estados27');if((G.inventory?.length||0)>=3)unlock('inventario');if((G.w>=10&&G.m==='dif'))unlock('dificil31');if(G.m==='carr'&&G.w>=2&&G.ds>=60)unlock('carreira31');if(G.m==='real'&&G.w>=10)unlock('realidade31');if(G.m==='obrig'&&G.w>=10)unlock('obrigatorio31');if(G.sa>=60&&G.mo>=50&&G.es<=40)unlock('equilibrio');if(G.fa<30)unlock('recuperacao');if((G.log?.length||0)>=20)unlock('diario31');if(G.w>=2)unlock('resiliencia');if(G.fim)unlock('legado31');
+  }
+  function achievementProgress(a){if(!a.progress||!G)return'';const [v,max]=a.progress(G);const pct=Math.round(Math.min(1,v/max)*100);return `<div class="ach-progress"><i><s style="width:${pct}%"></s></i><span>${v}/${max}</span></div>`}
+  window.conqs=()=>{checkAchievements();const c=cqs();const groups={};for(const [k,a] of Object.entries(ACH31)) (groups[a.cat]??=[]).push([k,a]);const html=Object.entries(groups).map(([cat,items])=>`<section class="achievement-group"><h3>${cat}</h3>${items.map(([k,a])=>{const ok=c.includes(k);return `<div class="card achievement ${ok?'earned':'locked'}"><div><b>${ok?'✓':'○'} ${ok?a.title:'Conquista oculta'}</b><span>${ok?a.desc:'Continue jogando para descobrir esta conquista.'}</span></div>${achievementProgress(a)}</div>`}).join('')}</section>`).join('');R(`<h2>Conquistas</h2><p class="mut">${c.length} conquistas desbloqueadas de ${Object.keys(ACH31).length}. As antigas continuam válidas, agora com descrições e categorias revisadas.</p>${html}<button onclick="menu()">Voltar</button>`) };
+  window.conq=window.conqs;
   const oldCfg=window.cfg;
   window.cfg=function(){oldCfg();};
   const oldDiario=window.diario;

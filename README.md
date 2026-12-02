@@ -40,6 +40,25 @@ Os acontecimentos estaduais só aparecem quando o jogador está servindo no esta
 - Eventos específicos por estado e situações de rotina militar para reduzir repetição.
 - Responsividade para celular e controles adequados ao toque.
 
+## Conquistas 3.1
+
+O sistema de conquistas foi reorganizado em categorias e passou a exibir descrição, estado bloqueado/desbloqueado e barra de progresso. As conquistas antigas continuam compatíveis e foram incorporadas à seção **Legado** quando não possuem uma versão revisada.
+
+Há **43 conquistas exibidas** na versão 3.1, cobrindo:
+
+- trajetória e tempo de serviço;
+- atividades e rotina militar;
+- desempenho nos minigames;
+- missões em etapas;
+- exploração dos estados;
+- economia, compras e inventário;
+- relações e continuidade narrativa;
+- conquistas específicas do Vida Difícil;
+- conquistas próprias de Serviço Obrigatório, Carreira e Realidade;
+- equilíbrio de atributos, diário e finais.
+
+O jogador não precisa adivinhar tudo: quando uma conquista possui objetivo mensurável, a tela mostra o progresso atual em relação à meta. As antigas chaves de `localStorage` permanecem válidas para não apagar conquistas já obtidas.
+
 ## Loja e inventário
 
 A loja agora tem utilidade mecânica real, não é apenas decorativa. Os itens têm preço, tipo, descrição e efeito:
