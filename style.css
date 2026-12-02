@@ -28,3 +28,21 @@ label{font-size:.9rem;color:var(--mut)}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ac);color:#1b2016;padding:10px 16px;border-radius:3px;display:none;font-weight:700}
 a{color:var(--ac)}.mut{color:var(--mut)}
 @media(prefers-reduced-motion:no-preference){.scene{animation:f .5s}@keyframes f{from{opacity:0}}}
+
+/* FARDA 3.0 */
+.version{font-size:.95rem;letter-spacing:.04em;color:var(--mut)}
+.eyebrow{font:700 .72rem 'Courier New',monospace;letter-spacing:.08em;color:var(--ac);text-transform:uppercase;margin:16px 0 4px}
+.weekly{border:1px solid var(--ln);background:rgba(38,45,30,.55);padding:13px;margin:16px 0}
+.weekly h2{margin-top:0}
+.activity{display:flex;justify-content:space-between;gap:10px;border-left:3px solid var(--ln);padding:9px 10px;margin:7px 0;background:var(--bg2)}
+.activity span{color:var(--mut);font-size:.8rem;white-space:nowrap}
+.activity.done{border-left-color:var(--ok);opacity:.72}.activity.done span{color:var(--ok)}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.money{border:1px solid var(--ln);padding:10px 12px;background:#171d12;margin:12px 0;color:var(--mut)}
+.money b{color:var(--ac);font-family:'Courier New',monospace}
+.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.shop-item{display:flex;flex-direction:column;gap:7px;margin:0}.shop-item span{font-size:.88rem;color:var(--mut);flex:1}.shop-item strong{color:var(--ac);font-family:'Courier New',monospace}.shop-item button{padding:8px 10px}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}.choices button.selected{background:#53633d;border-color:var(--ok);color:#fff}
+.memory-seq{background:#10140c;border:1px solid var(--ac);padding:20px;text-align:center;font:700 1.5rem 'Courier New',monospace;letter-spacing:.18em;color:var(--ac);margin:18px 0}
+.number-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.number-grid button{text-align:center;font:700 1.2rem 'Courier New',monospace}
+@media(max-width:430px){body{font-size:16px}#app{padding:12px 12px 40px}h1{font-size:2.7rem;margin-top:30px}.shop-grid{grid-template-columns:1fr}.quick{grid-template-columns:1fr 1fr}.activity{font-size:.92rem}}
