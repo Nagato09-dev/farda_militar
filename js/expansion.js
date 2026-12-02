@@ -183,6 +183,7 @@
     R(`<div class="top"><span>${rank()} ${esc(G.nome)}</span><span>${data()}</span><span>${UF[G.uf]}</span></div>${flav()}<div class="stats">${['sa','fa','mo','es','pe','ds'].map(bar).join('')}${G.m==='dif'?'<div class="bar"><span>Família</span><b>ninguém</b></div>':bar('fm')}</div><div class="money">Saldo: <b>R$ ${G.di}</b></div><section class="weekly"><h2>Agenda da semana ${G.w+1}</h2>${status}<button onclick="expNext()">${plan.length?'Continuar agenda':'Abrir agenda semanal'}</button></section><div class="quick"><button class="sm" onclick="pelotao()">Pelotão</button><button class="sm" onclick="mapa()">Mapa e missões</button><button class="sm" onclick="expShop()">Lojas</button><button class="sm" onclick="expInventory()">Inventário</button><button class="sm" onclick="diario()">Diário</button><button class="sm" onclick="menu()">Salvar e sair</button></div>`);
   }
   window.painel=dashboard;
+  window.dashboard=dashboard;
   function expNext(){
     migrate();
     if(!G.weekPlan.length){G.weekPlan=buildPlan();G.activityIndex=0;log('Agenda semanal aberta: atividades relevantes distribuídas pela semana.');persist();}
