@@ -159,7 +159,7 @@
     }
     return d;
   }
-  function renderMenu(){G=null;R(`<h1>FARDA <small class="version">3.1</small></h1><p class="sub">Simulador de vida militar no Brasil</p><p>Agora cada semana tem rotina, decisões, atividades e consequências que continuam depois que a tela muda.</p><div class="col"><button onclick="cont()">Continuar</button><button onclick="modos()">Novo jogo</button><button onclick="tut(1)">Como jogar</button><button onclick="conq()">Conquistas</button><button onclick="cfg()">Salvar e importar</button><button onclick="cred()">Créditos</button></div><p class="sub" style="margin-top:34px;font-size:.85rem">Ficção interativa. Não glorifica a guerra.</p>`)}
+  function renderMenu(){G=null;R(`<h1>FARDA <small class="version">3.2.1</small></h1><p class="sub">Simulador de vida militar no Brasil</p><p>Agora cada semana tem rotina, decisões, atividades e consequências que continuam depois que a tela muda.</p><div class="col"><button onclick="cont()">Continuar</button><button onclick="modos()">Novo jogo</button><button onclick="tut(1)">Como jogar</button><button onclick="conq()">Conquistas</button><button onclick="cfg()">Salvar e importar</button><button onclick="cred()">Créditos</button></div><p class="sub" style="margin-top:34px;font-size:.85rem">Ficção interativa. Não glorifica a guerra.</p>`)}
   window.menu=renderMenu;
   function buildPlan(){
     const eligible=e=>(!e.states||e.states.includes(G.uf))&&(!e.modes||e.modes.includes(G.m))&&(!e.notModes||!e.notModes.includes(G.m))&&(!e.cond||e.cond(G));
