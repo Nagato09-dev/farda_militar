@@ -250,6 +250,22 @@
     legado31:{title:'O que fica',desc:'Alcance um final especial depois de construir relações, habilidades ou oportunidades.',cat:'Finais',progress:g=>[g.fim?1:0,1]}
   };
   Object.entries(CQ).forEach(([k,v])=>{if(!ACH31[k])ACH31[k]={title:v[0],desc:v[1],cat:'Legado'};});
+  const LEGACY_REVIEW={
+    uniao:['Pelotão unido','Construa uma relação coletiva forte e faça o pelotão funcionar como equipe.'],
+    apoio:['Pedir ajuda é força','Procure apoio quando a pressão ultrapassar o que você consegue carregar sozinho.'],
+    novo:['Outro caminho','Alcance um desfecho especial moldado pelas escolhas da sua trajetória.'],
+    ajuda:['Companheiro de verdade','Escolha proteger ou apoiar alguém quando seria mais fácil seguir sozinho.'],
+    poupa:['Reserva construída','Acumule uma reserva financeira significativa sem abandonar as necessidades do presente.'],
+    lima:['O Lima lembra','Construa uma relação de confiança com o Soldado Lima.'],
+    brasil:['Brasil adentro','Cumpra quatro missões em diferentes partes do país.'],
+    rodou:['Rodou o Brasil','Cumpra oito missões e transforme o mapa em parte da sua história.'],
+    estudo:['Caderno aberto','Invista repetidamente em estudo e oportunidades fora da rotina imediata.'],
+    bico:['Trabalho extra','Faça bicos suficientes para transformar esforço em uma possibilidade de futuro.'],
+    limite:['No limite, ainda aqui','Passe por uma fase de saúde baixa e encontre uma forma de continuar.'],
+    relat:['Primeiro balanço','Leia seu primeiro relatório mensal e observe como suas decisões estão se acumulando.'],
+    familia:['Família de farda','Construa vínculos fortes com várias pessoas do pelotão.']
+  };
+  Object.entries(LEGACY_REVIEW).forEach(([k,v])=>{if(ACH31[k]){ACH31[k].title=v[0];ACH31[k].desc=v[1]}});
   Object.keys(ACH31).forEach(k=>{const a=ACH31[k];CQ[k]=[a.title,a.desc]});
   const legacyConqs=window.conqs;
   const legacyUnlock=window.unlock;
