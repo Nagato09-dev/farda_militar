@@ -101,7 +101,7 @@ Os três slots existentes continuam usando as mesmas chaves de `localStorage`. S
 - eventos pendentes;
 - relacionamentos e flags adicionais.
 
-A versão 3.0 atual foi arquivada antes da atualização em [`versoes-antigas/farda3.0-atual/`](./versoes-antigas/farda3.0-atual/). A versão 2.2 também permanece em [`versoes-antigas/farda2.2-atual/`](./versoes-antigas/farda2.2-atual/).
+A versão 3.0 atual foi arquivada antes da atualização em [`versoes-antigas/farda3.0/`](./versoes-antigas/farda3.0/). A versão 2.2 também permanece em [`versoes-antigas/farda2.2/`](./versoes-antigas/farda2.2/).
 
 ## Estrutura
 
@@ -117,8 +117,8 @@ A versão 3.0 atual foi arquivada antes da atualização em [`versoes-antigas/fa
 └── versoes-antigas/
     ├── farda1.0/
     ├── farda2.1/
-    ├── farda2.2-atual/
-    └── farda3.0-atual/
+    ├── farda2.2/
+    └── farda3.0/
 ```
 
 ## Aviso

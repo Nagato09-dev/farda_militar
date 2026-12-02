@@ -18,7 +18,7 @@
 ## Versões
 
 - **Atual:** 3.0, publicada na raiz do repositório.
-- **Backup pré-expansão:** [versão 2.2 atual, arquivada em `versoes-antigas/farda2.2-atual/`](https://github.com/gabrielaraujo-eng/farda_militar/tree/main/versoes-antigas/farda2.2-atual).
+- **Backup pré-expansão:** [versão 2.2 atual, arquivada em `versoes-antigas/farda2.2/`](https://github.com/gabrielaraujo-eng/farda_militar/tree/main/versoes-antigas/farda2.2).
 - **Anterior:** [2.1, arquivada em `versoes-antigas/farda2.1/`](https://github.com/gabrielaraujo-eng/farda_militar/tree/main/versoes-antigas/farda2.1).
 - **Primeira versão:** [1.0, arquivada em `versoes-antigas/farda1.0/`](https://github.com/gabrielaraujo-eng/farda_militar/tree/main/versoes-antigas/farda1.0).
 
@@ -61,7 +61,7 @@ A agenda não preenche todos os sete dias. Uma semana pode ter uma situação na
 └── versoes-antigas/
     ├── farda1.0/
     ├── farda2.1/
-    └── farda2.2-atual/
+    └── farda2.2/
 ```
 
 ## Aviso
